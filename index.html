@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year One — For Nikki</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <header class="hero">
+    <p class="eyebrow">VOLUME 01 &bull; 12.26.26</p>
+    <h1 class="hero-title">
+      YEAR ONE <span class="script">All Because of You</span>
+    </h1>
+    <p class="hero-sub">
+      Complete all 6 sweet activities below to unlock your real anniversary gift.
+    </p>
+    <div class="progress-wrap">
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="progress-text" id="progressText">0 / 6 Unlocked</span>
+    </div>
+  </header>
+
+  <main class="grid-container">
+    <!-- 1. Secret Code -->
+    <article class="card" data-id="code">
+      <div class="card-top">
+        <span class="status-badge" id="badge-code">Locked</span>
+        <h2 class="card-title">Secret Code</h2>
+        <p class="card-hint">Our anniversary? (MMDD)</p>
+      </div>
+      <div class="pin-dots" id="pinDots">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="feedback" id="codeFeedback"></p>
+      <div class="keypad">
+        <button data-key="1">1</button>
+        <button data-key="2">2</button>
+        <button data-key="3">3</button>
+        <button data-key="4">4</button>
+        <button data-key="5">5</button>
+        <button data-key="6">6</button>
+        <button data-key="7">7</button>
+        <button data-key="8">8</button>
+        <button data-key="9">9</button>
+        <button data-key="clear" class="key-fn">C</button>
+        <button data-key="0">0</button>
+        <button data-key="back" class="key-fn">&#9003;</button>
+      </div>
+    </article>
+
+    <!-- 2. Photo Puzzle -->
+    <article class="card" data-id="puzzle">
+      <div class="card-top">
+        <span class="status-badge" id="badge-puzzle">Locked</span>
+        <h2 class="card-title">Photo Puzzle</h2>
+        <p class="card-hint">Tap two tiles to swap &amp; restore our photo</p>
+      </div>
+      <div class="puzzle-board" id="puzzleBoard"></div>
+      <div class="puzzle-actions">
+        <button class="btn-secondary" id="shufflePuzzleBtn">Shuffle</button>
+        <button class="btn-link" id="previewPuzzleBtn">Hint</button>
+      </div>
+      <p class="feedback" id="puzzleFeedback"></p>
+    </article>
+
+    <!-- 3. Little Question -->
+    <article class="card" data-id="question">
+      <div class="card-top">
+        <span class="status-badge" id="badge-question">Locked</span>
+        <h2 class="card-title">Little Question</h2>
+        <p class="card-hint" id="questionText">Where did we have our favorite food trip?</p>
+      </div>
+      <form id="questionForm" class="question-form">
+        <input
+          type="text"
+          id="questionInput"
+          placeholder="Type your answer..."
+          autocomplete="off"
+        />
+        <button type="submit" class="btn-primary">Unlock &rarr;</button>
+      </form>
+      <p class="feedback" id="questionFeedback"></p>
+    </article>
+
+    <!-- 4. Voice Message -->
+    <article class="card" data-id="voice">
+      <div class="card-top">
+        <span class="status-badge" id="badge-voice">Locked</span>
+        <h2 class="card-title">Voice Message</h2>
+        <p class="card-hint">Press play and listen closely</p>
+      </div>
+      <div class="cassette" id="cassette">
+        <div class="cassette-label">For Nikki &bull; 12.26.26</div>
+        <div class="cassette-window">
+          <div class="reel" id="reelLeft"></div>
+          <div class="tape-strip"></div>
+          <div class="reel" id="reelRight"></div>
+        </div>
+        <div class="cassette-controls">
+          <button class="btn-primary btn-sm" id="playVoiceBtn">&#9654; Play</button>
+          <span class="time-display" id="voiceTime">0:00 / 0:30</span>
+        </div>
+        <div class="voice-bar">
+          <div class="voice-fill" id="voiceFill"></div>
+        </div>
+        <!-- Replace src with your own audio file in the repo (e.g. audio/message.mp3) -->
+        <audio id="voiceAudio" src="audio/message.mp3" preload="metadata"></audio>
+      </div>
+      <p class="feedback" id="voiceFeedback"></p>
+    </article>
+
+    <!-- 5. Message -->
+    <article class="card" data-id="message">
+      <div class="card-top">
+        <span class="status-badge" id="badge-message">Locked</span>
+        <h2 class="card-title">Message</h2>
+        <p class="card-hint">A note just for you</p>
+      </div>
+      <div class="envelope-stage">
+        <button class="envelope" id="openLetterBtn" aria-label="Open anniversary letter">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <span class="wax-seal">P</span>
+          </div>
+          <span class="envelope-cta">Tap to open</span>
+        </button>
+      </div>
+      <p class="feedback" id="messageFeedback"></p>
+    </article>
+
+    <!-- 6. Spin to Win -->
+    <article class="card" data-id="spin">
+      <div class="card-top">
+        <span class="status-badge" id="badge-spin">Locked</span>
+        <h2 class="card-title">Spin to Win</h2>
+        <p class="card-hint">Pull the lever for your date prize</p>
+      </div>
+      <div class="slot-machine">
+        <div class="slot-window">
+          <div class="reel-slot" id="slot1">&#127873;</div>
+          <div class="reel-slot" id="slot2">&#9749;</div>
+          <div class="reel-slot" id="slot3">&#128248;</div>
+        </div>
+        <button class="btn-primary" id="spinBtn">Spin Now</button>
+      </div>
+      <p class="feedback" id="spinFeedback"></p>
+    </article>
+  </main>
+
+  <!-- Final Gift Unlock Section -->
+  <section class="final-gift" id="finalGift">
+    <div class="gift-box locked" id="giftBox">
+      <p class="eyebrow" id="giftEyebrow">COMPLETE ALL 6 TO UNLOCK</p>
+      <h2 class="gift-title" id="giftTitle">The Real <span class="script">Gift</span></h2>
+      <p class="gift-desc" id="giftDesc">
+        Finish every activity above to reveal your full Year One photobook and anniversary surprise.
+      </p>
+      <a
+        href="#"
+        id="giftLink"
+        class="btn-primary btn-lg disabled"
+        target="_blank"
+        rel="noopener"
+      >
+        Locked
+      </a>
+    </div>
+  </section>
+
+  <!-- Letter Modal -->
+  <div class="modal-backdrop" id="letterModal" aria-hidden="true">
+    <div class="modal-sheet" role="dialog" aria-labelledby="letterModalTitle">
+      <button class="modal-close" id="closeLetterBtn" aria-label="Close letter">&times;</button>
+      <p class="eyebrow dark">A NOTE FOR YOU</p>
+      <h3 id="letterModalTitle" class="letter-heading">Hi Love,</h3>
+      <div class="letter-body">
+        <p>
+          Happy 1st Anniversary! Every time I look back at everything we have been through from the day our paths first crossed up to right now, I am still so grateful that it is you. Ever since you came into my life, everything has felt lighter, clearer, and a lot more like home. You became my rest after exhausting days, my favorite person to talk to when the world gets too loud, and the safest place I always want to come back to.
+        </p>
+        <p>
+          I appreciate you more than I probably say out loud. I love how naturally you fit into my life and how genuinely you care for me and the people around us. Thank you for your patience on days when I am tired, busy, or quiet, and for all the small check ins that somehow feel like a hug even from afar. Things were not always perfect, and there were definitely heavy days and quiet goodbyes that were hard to shake off, yet in the end, we always chose to understand each other and stay on the same team. That is when I realized how real and steady what we have truly is.
+        </p>
+        <p>
+          As we step into this next chapter together, we might not have the whole map figured out yet, and that actually makes me even more excited. I am looking forward to every new trip waiting for us, every unplanned meal, every song we will keep replaying side by side, and every simple morning where just being next to you is enough.
+        </p>
+        <p class="letter-signoff">
+          And just like I keep saying to you, <strong>I love you always, in all ways.</strong> Happy first year to us, Love.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>VOLUME 01 &bull; PAUL &amp; NIKKI &bull; 12.26.26</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
