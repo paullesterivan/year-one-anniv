@@ -30,40 +30,45 @@ function pickWeightedPrize() {
   return CONFIG.prizes[0];
 }
 
-// Bigger Falling Rose Petals + Cupids Shooting Hearts
+// Bigger Falling Rose Petals + Cupids Shooting Hearts (mobile-friendly)
 (function spawnEffects() {
   const layer = document.getElementById("fxLayer");
-  for (let i = 0; i < 36; i++) {
+  if (!layer) return;
+  layer.innerHTML = "";
+
+  for (let i = 0; i < 42; i++) {
     const petal = document.createElement("span");
     petal.className = "petal";
     petal.style.left = `${Math.random() * 100}%`;
-    petal.style.setProperty("--size", `${18 + Math.random() * 20}px`);
-    petal.style.setProperty("--dur", `${6.5 + Math.random() * 7}s`);
-    petal.style.setProperty("--delay", `${Math.random() * 6}s`);
+    petal.style.setProperty("--size", `${20 + Math.random() * 20}px`);
+    petal.style.setProperty("--dur", `${6 + Math.random() * 6.5}s`);
+    petal.style.setProperty("--delay", `${-(Math.random() * 8)}s`);
     petal.style.setProperty("--drift", `${(Math.random() - 0.5) * 130}px`);
     layer.appendChild(petal);
   }
+
   const cupidSpots = [
-    { left: "8%", top: "20%" },
-    { left: "78%", top: "36%" },
-    { left: "16%", top: "68%" },
+    { left: "6%", top: "18%" },
+    { left: "68%", top: "40%" },
+    { left: "12%", top: "74%" },
   ];
+
   cupidSpots.forEach((spot, i) => {
     const cupid = document.createElement("div");
     cupid.className = "cupid-shooter";
     cupid.textContent = "💘";
     cupid.style.left = spot.left;
     cupid.style.top = spot.top;
-    cupid.style.setProperty("--dur", `${10 + i * 2.5}s`);
-    cupid.style.setProperty("--delay", `${i * 1.2}s`);
+    cupid.style.setProperty("--dur", `${9.5 + i * 2.2}s`);
+    cupid.style.setProperty("--delay", `${i * 1.1}s`);
 
     const heart = document.createElement("span");
     heart.className = "shot-heart";
     heart.textContent = i % 2 === 0 ? "💗" : "💞";
-    heart.style.left = "28px";
+    heart.style.left = "30px";
     heart.style.top = "4px";
-    heart.style.setProperty("--shot-dur", `${2.1 + i * 0.35}s`);
-    heart.style.setProperty("--shot-delay", `${i * 0.6}s`);
+    heart.style.setProperty("--shot-dur", `${2 + i * 0.35}s`);
+    heart.style.setProperty("--shot-delay", `${i * 0.5}s`);
 
     cupid.appendChild(heart);
     layer.appendChild(cupid);
@@ -113,34 +118,53 @@ document.querySelectorAll("[data-back]").forEach((btn) => {
   btn.addEventListener("click", () => goToStage(Number(btn.dataset.back)));
 });
 
-// 1. Secret Code (1226)
+// 1. Secret Code (1226) — Mobile-safe advance
 let pin = "";
 const dots = document.querySelectorAll("#pinDots span");
 const codeFeedback = document.getElementById("codeFeedback");
-document.querySelectorAll(".keypad button").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    const k = btn.dataset.key;
-    if (k === "clear") pin = "";
-    else if (k === "back") pin = pin.slice(0, -1);
-    else if (pin.length < 4) pin += k;
-    dots.forEach((d, i) => d.classList.toggle("filled", i < pin.length));
-    if (pin.length === 4) {
-      if (pin === CONFIG.secretPin) {
-        codeFeedback.textContent = "Unlocked. Opening the frame...";
-        codeFeedback.classList.add("ok");
-        completeStage(0);
-        setTimeout(() => goToStage(1), 600);
-      } else {
-        codeFeedback.textContent = "Try again.";
-        codeFeedback.classList.remove("ok");
-        setTimeout(() => {
-          pin = "";
-          dots.forEach((d) => d.classList.remove("filled"));
-        }, 500);
-      }
+const next0Btn = document.getElementById("next0");
+
+function handleKeypadPress(k) {
+  if (k === "clear") pin = "";
+  else if (k === "back") pin = pin.slice(0, -1);
+  else if (pin.length < 4) pin += k;
+
+  dots.forEach((d, i) => d.classList.toggle("filled", i < pin.length));
+
+  if (pin.length === 4) {
+    if (pin === CONFIG.secretPin) {
+      codeFeedback.textContent = "Unlocked. Moving to Stage 2...";
+      codeFeedback.classList.add("ok");
+      completeStage(0, "next0");
+      setTimeout(() => {
+        if (currentStage === 0) goToStage(1);
+      }, 450);
+    } else {
+      codeFeedback.textContent = "Try again.";
+      codeFeedback.classList.remove("ok");
+      setTimeout(() => {
+        pin = "";
+        dots.forEach((d) => d.classList.remove("filled"));
+      }, 450);
     }
+  }
+}
+
+document.querySelectorAll(".keypad button").forEach((btn) => {
+  let handledByPointer = false;
+  btn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    handledByPointer = true;
+    handleKeypadPress(btn.dataset.key);
+    setTimeout(() => {
+      handledByPointer = false;
+    }, 250);
+  });
+  btn.addEventListener("click", () => {
+    if (!handledByPointer) handleKeypadPress(btn.dataset.key);
   });
 });
+next0Btn.addEventListener("click", () => goToStage(1));
 
 // 2. Puzzle
 const board = document.getElementById("puzzleBoard");
@@ -426,34 +450,55 @@ modal.addEventListener("click", (e) => {
 });
 document.getElementById("next8").addEventListener("click", () => goToStage(9));
 
-// 10. Hold to Charge
+// 10. Hold to Charge + Cupid Releases Arrow at 100%
 const holdBtn = document.getElementById("holdChargeBtn");
 const chargeFill = document.getElementById("chargeFill");
 const chargeLabel = document.getElementById("chargeLabel");
+const cupidBow = document.getElementById("cupidBow");
+const cupidArrow = document.getElementById("cupidArrow");
+const targetHeart = document.getElementById("targetHeart");
 let charge = 0;
 let holdTimer = null;
+let arrowReleased = false;
 
 function startHold() {
-  if (charge >= 100) return;
+  if (arrowReleased) return;
   clearInterval(holdTimer);
+  cupidBow.classList.remove("released");
+  cupidBow.classList.add("drawing");
+
   holdTimer = setInterval(() => {
     charge = Math.min(100, charge + 4);
     chargeFill.style.width = `${charge}%`;
     chargeLabel.textContent = `${charge}%`;
-    if (charge >= 100) {
+
+    if (charge >= 100 && !arrowReleased) {
+      arrowReleased = true;
       clearInterval(holdTimer);
+      cupidBow.classList.remove("drawing");
+      cupidBow.classList.add("released");
+      cupidArrow.classList.add("fired");
+      targetHeart.classList.add("hit");
+      targetHeart.textContent = "💖";
+
       const fb = document.getElementById("chargeFeedback");
-      fb.textContent = "Charged all the way.";
+      fb.textContent = "Cupid released the arrow right on target.";
       fb.classList.add("ok");
       completeStage(9, "next9");
     }
   }, 55);
 }
+
 function stopHold() {
   clearInterval(holdTimer);
+  if (!arrowReleased) {
+    cupidBow.classList.remove("drawing");
+  }
 }
+
 holdBtn.addEventListener("pointerdown", startHold);
 window.addEventListener("pointerup", stopHold);
+window.addEventListener("pointercancel", stopHold);
 document.getElementById("next9").addEventListener("click", () => goToStage(10));
 
 // 11. Promise Card

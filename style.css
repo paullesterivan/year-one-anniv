@@ -1,7 +1,7 @@
 :root {
   --maroon-deep: #24090d;
   --maroon-mid: #4a171e;
-  --maroon-border: rgba(247, 239, 229, 0.2);
+  --maroon-border: rgba(247, 239, 229, 0.22);
   --cream: #f7efe5;
   --cream-soft: #e6d5c3;
   --ink-dark: #2c1115;
@@ -14,13 +14,14 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
   background: radial-gradient(circle at top, #5a1e26 0%, var(--maroon-deep) 60%, #140406 100%);
   color: var(--cream);
-  min-height: 100vh;
+  min-height: 100dvh;
   padding: 0 14px 56px;
   overflow-x: hidden;
 }
@@ -34,76 +35,81 @@ body {
   z-index: 0;
 }
 
-/* Bigger Falling Rose Petals & Cupids Shooting Hearts */
+/* Mobile-visible Falling Rose Petals & Cupids Shooting Hearts */
 .fx-layer {
   position: fixed;
   inset: 0;
+  width: 100vw;
+  height: 100dvh;
   pointer-events: none;
   overflow: hidden;
-  z-index: 1;
+  z-index: 4;
 }
 
 .petal {
   position: absolute;
-  top: -14%;
-  width: var(--size, 24px);
-  height: calc(var(--size, 24px) * 1.25);
+  top: -16%;
+  width: var(--size, 26px);
+  height: calc(var(--size, 26px) * 1.25);
   border-radius: 75% 25% 75% 25%;
-  background: radial-gradient(circle at 30% 25%, #ffd0d7, #b93b4d 62%, #681623);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  opacity: 0.85;
-  animation: petalFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+  background: radial-gradient(circle at 30% 25%, #ffd6dd, #c94458 62%, #6e1524);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  opacity: 0.9;
+  will-change: transform;
+  animation: petalFall var(--dur, 8.5s) linear var(--delay, 0s) infinite;
 }
 
 @keyframes petalFall {
   0% {
-    transform: translate3d(0, -14vh, 0) rotate(0deg);
+    transform: translate3d(0, -14dvh, 0) rotate(0deg);
   }
   50% {
-    transform: translate3d(var(--drift, 45px), 52vh, 0) rotate(195deg);
+    transform: translate3d(var(--drift, 45px), 52dvh, 0) rotate(195deg);
   }
   100% {
-    transform: translate3d(calc(var(--drift, 45px) * -0.5), 114vh, 0) rotate(380deg);
+    transform: translate3d(calc(var(--drift, 45px) * -0.5), 116dvh, 0) rotate(380deg);
   }
 }
 
 .cupid-shooter {
   position: absolute;
-  font-size: 2rem;
-  filter: drop-shadow(0 0 12px rgba(255, 214, 222, 0.55));
-  animation: cupidFly var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
+  font-size: 2.1rem;
+  will-change: transform;
+  filter: drop-shadow(0 0 12px rgba(255, 214, 222, 0.65));
+  animation: cupidFly var(--dur, 11s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 
 .shot-heart {
   position: absolute;
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   opacity: 0;
-  animation: shootHeart var(--shot-dur, 2.4s) ease-out var(--shot-delay, 0s) infinite;
+  will-change: transform, opacity;
+  animation: shootHeart var(--shot-dur, 2.2s) ease-out var(--shot-delay, 0s) infinite;
 }
 
 @keyframes cupidFly {
   0% {
-    transform: translate(0, 0) scaleX(1);
+    transform: translate3d(0, 0, 0) scaleX(1);
   }
   50% {
-    transform: translate(55px, -24px) scaleX(1);
+    transform: translate3d(48px, -22px, 0) scaleX(1);
   }
   100% {
-    transform: translate(-25px, 18px) scaleX(-1);
+    transform: translate3d(-20px, 16px, 0) scaleX(-1);
   }
 }
 
 @keyframes shootHeart {
   0% {
     opacity: 0;
-    transform: translate(0, 0) scale(0.5);
+    transform: translate3d(0, 0, 0) scale(0.5);
   }
   20% {
-    opacity: 0.95;
+    opacity: 0.98;
   }
   100% {
     opacity: 0;
-    transform: translate(120px, -48px) scale(1.25);
+    transform: translate3d(110px, -46px, 0) scale(1.25);
   }
 }
 
@@ -122,7 +128,7 @@ footer {
 .hero {
   max-width: 640px;
   margin: 0 auto;
-  padding: 40px 0 20px;
+  padding: 36px 0 18px;
   text-align: center;
 }
 
@@ -140,7 +146,7 @@ footer {
 
 .hero-title {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2.1rem, 6.5vw, 3.5rem);
+  font-size: clamp(2rem, 6.5vw, 3.4rem);
   font-weight: 700;
   line-height: 1.04;
 }
@@ -149,7 +155,7 @@ footer {
   display: block;
   font-family: "Great Vibes", cursive;
   font-weight: 400;
-  font-size: clamp(2rem, 5.8vw, 3.2rem);
+  font-size: clamp(1.95rem, 5.8vw, 3.1rem);
   color: #fff8f0;
   text-shadow: 0 0 18px rgba(255, 240, 224, 0.6);
 }
@@ -161,7 +167,7 @@ footer {
 }
 
 .stepper {
-  margin-top: 18px;
+  margin-top: 16px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -296,6 +302,7 @@ footer {
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
+  touch-action: manipulation;
 }
 
 .btn-primary.btn-sm {
@@ -316,6 +323,7 @@ footer {
   padding: 9px 16px;
   font-size: 0.82rem;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .btn-link {
@@ -355,14 +363,19 @@ footer {
 }
 
 .keypad button {
-  background: rgba(247, 239, 229, 0.11);
-  border: 1px solid rgba(247, 239, 229, 0.18);
+  background: rgba(247, 239, 229, 0.12);
+  border: 1px solid rgba(247, 239, 229, 0.2);
   color: var(--cream);
   border-radius: 14px;
-  padding: 12px 0;
-  font-size: 1.05rem;
+  padding: 13px 0;
+  font-size: 1.08rem;
   font-weight: 600;
   cursor: pointer;
+  touch-action: manipulation;
+}
+
+.keypad button:active {
+  background: rgba(247, 239, 229, 0.3);
 }
 
 .key-fn {
@@ -464,16 +477,6 @@ footer {
   border: none;
   font-size: 1.7rem;
   cursor: pointer;
-  animation: popIn 0.2s ease;
-}
-
-@keyframes popIn {
-  from {
-    transform: scale(0.4);
-  }
-  to {
-    transform: scale(1);
-  }
 }
 
 /* 5. Memory Grid (Photo Cards) */
@@ -677,13 +680,64 @@ footer {
   font-weight: 700;
 }
 
-/* 10. Hold to Charge */
+/* 10. Hold to Charge + Cupid Bow Release */
 .charge-box {
   text-align: center;
   display: flex;
   flex-direction: column;
   gap: 12px;
   align-items: center;
+}
+
+.archery-stage {
+  position: relative;
+  width: 100%;
+  height: 76px;
+  border-radius: 16px;
+  background: rgba(247, 239, 229, 0.08);
+  border: 1px solid var(--maroon-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  overflow: hidden;
+}
+
+.cupid-bow {
+  font-size: 2rem;
+  transition: transform 0.12s ease;
+  z-index: 2;
+}
+
+.cupid-bow.drawing {
+  transform: translateX(-8px) scale(1.12);
+}
+
+.cupid-bow.released {
+  transform: translateX(6px) scale(1.2);
+}
+
+.cupid-arrow {
+  position: absolute;
+  left: 56px;
+  font-size: 1.5rem;
+  transition: left 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.2s ease;
+  z-index: 2;
+}
+
+.cupid-arrow.fired {
+  left: calc(100% - 76px);
+  transform: scale(1.25);
+}
+
+.target-heart-mark {
+  font-size: 2rem;
+  z-index: 2;
+  transition: transform 0.3s ease;
+}
+
+.target-heart-mark.hit {
+  transform: scale(1.38);
 }
 
 .charge-track {

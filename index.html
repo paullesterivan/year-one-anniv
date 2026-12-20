@@ -19,7 +19,7 @@
   <header class="hero">
     <p class="eyebrow">VOLUME 01 &bull; 12.26.26</p>
     <h1 class="hero-title">
-      TWELVE CHAPTERS <span class="script">Still Us, Every Way</span>
+      TWELVE CHAPTERS <span class="script">Always Yours, Always Us</span>
     </h1>
     <p class="hero-sub">
       Step through each stage to open the final page waiting for you.
@@ -53,6 +53,10 @@
           <button type="button" data-key="clear" class="key-fn">C</button>
           <button type="button" data-key="0">0</button>
           <button type="button" data-key="back" class="key-fn">&#9003;</button>
+        </div>
+        <div class="stage-nav">
+          <span></span>
+          <button type="button" class="btn-primary hidden" id="next0">Next &rarr;</button>
         </div>
       </div>
     </section>
@@ -242,15 +246,20 @@
       </div>
     </section>
 
-    <!-- 10. Hold to Charge -->
+    <!-- 10. Hold to Charge (Cupid Draws & Releases Arrow at 100%) -->
     <section class="stage" data-stage="9">
       <div class="card">
         <div class="card-top">
           <span class="badge">Stage 10 of 12</span>
           <h2 class="card-title">HOLD FOR US</h2>
-          <p class="card-hint">Press and hold the button until it hits 100%</p>
+          <p class="card-hint">Press and hold so Cupid pulls back his bow and releases at 100%</p>
         </div>
         <div class="charge-box">
+          <div class="archery-stage" id="archeryStage">
+            <span class="cupid-bow" id="cupidBow">&#128152;</span>
+            <span class="cupid-arrow" id="cupidArrow">&#127993;</span>
+            <span class="target-heart-mark" id="targetHeart">&#129505;</span>
+          </div>
           <div class="charge-track"><div class="charge-fill" id="chargeFill"></div></div>
           <p class="charge-label" id="chargeLabel">0%</p>
           <button type="button" class="btn-primary btn-lg" id="holdChargeBtn">Press &amp; Hold</button>
