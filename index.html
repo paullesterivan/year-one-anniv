@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Year One — For Nikki</title>
+  <title>Twelve Chapters of Us — For Nikki</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -14,33 +14,26 @@
 </head>
 <body>
   <div class="bg-glow"></div>
+  <div class="fx-layer" id="fxLayer" aria-hidden="true"></div>
 
   <header class="hero">
     <p class="eyebrow">VOLUME 01 &bull; 12.26.26</p>
     <h1 class="hero-title">
-      YEAR ONE <span class="script">All Because of You</span>
+      TWELVE CHAPTERS <span class="script">Still Us, Every Way</span>
     </h1>
-    <p class="hero-sub" id="heroSub">
-      One stage at a time. Unlock each memory to reach your final gift.
+    <p class="hero-sub">
+      Step through each stage to open the final page waiting for you.
     </p>
-
-    <div class="stepper" id="stepper" aria-label="Progress steps">
-      <button class="step active" data-step="0" disabled>1</button>
-      <button class="step" data-step="1" disabled>2</button>
-      <button class="step" data-step="2" disabled>3</button>
-      <button class="step" data-step="3" disabled>4</button>
-      <button class="step" data-step="4" disabled>5</button>
-      <button class="step" data-step="5" disabled>6</button>
-    </div>
+    <div class="stepper" id="stepper" aria-label="Stages"></div>
   </header>
 
   <main class="stage-shell">
-    <!-- STAGE 1: Secret Code -->
+    <!-- 1. Secret Code -->
     <section class="stage active" data-stage="0">
       <div class="card">
         <div class="card-top">
-          <span class="status-badge">Stage 1 of 6</span>
-          <h2 class="card-title">Secret Code</h2>
+          <span class="badge">Stage 01 of 12</span>
+          <h2 class="card-title">THE DATE WE KNOW</h2>
           <p class="card-hint">Enter our anniversary code (MMDD)</p>
         </div>
         <div class="pin-dots" id="pinDots">
@@ -64,13 +57,13 @@
       </div>
     </section>
 
-    <!-- STAGE 2: Photo Puzzle -->
+    <!-- 2. Photo Puzzle -->
     <section class="stage" data-stage="1">
       <div class="card">
         <div class="card-top">
-          <span class="status-badge">Stage 2 of 6</span>
-          <h2 class="card-title">Photo Puzzle</h2>
-          <p class="card-hint">Tap two tiles to swap and bring our photo back</p>
+          <span class="badge">Stage 02 of 12</span>
+          <h2 class="card-title">FRAME BY FRAME</h2>
+          <p class="card-hint">Swap two tiles to bring our picture back together</p>
         </div>
         <div class="puzzle-board" id="puzzleBoard"></div>
         <div class="puzzle-actions">
@@ -80,132 +73,265 @@
         <p class="feedback" id="puzzleFeedback"></p>
         <div class="stage-nav">
           <button type="button" class="btn-secondary" data-back="0">&larr; Back</button>
-          <button type="button" class="btn-primary hidden" id="nextFromPuzzle">Next &rarr;</button>
+          <button type="button" class="btn-primary hidden" id="next1">Next &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 3: Little Question -->
+    <!-- 3. Little Question -->
     <section class="stage" data-stage="2">
       <div class="card">
         <div class="card-top">
-          <span class="status-badge">Stage 3 of 6</span>
-          <h2 class="card-title">Little Question</h2>
+          <span class="badge">Stage 03 of 12</span>
+          <h2 class="card-title">OUR INSIDE WORD</h2>
           <p class="card-hint">What is our secret code for all the silly things we do?</p>
         </div>
-        <form id="questionForm" class="question-form">
-          <input
-            type="text"
-            id="questionInput"
-            placeholder="Type our secret code..."
-            autocomplete="off"
-          />
-          <button type="submit" class="btn-primary">Unlock &rarr;</button>
+        <form id="questionForm" class="stack-form">
+          <input type="text" id="questionInput" placeholder="Type our secret code..." autocomplete="off" />
+          <button type="submit" class="btn-primary">Check Code</button>
         </form>
         <p class="feedback" id="questionFeedback"></p>
         <div class="stage-nav">
           <button type="button" class="btn-secondary" data-back="1">&larr; Back</button>
-          <button type="button" class="btn-primary hidden" id="nextFromQuestion">Next &rarr;</button>
+          <button type="button" class="btn-primary hidden" id="next2">Next &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 4: Voice Message -->
+    <!-- 4. Mini Game: Heart Catcher -->
     <section class="stage" data-stage="3">
       <div class="card">
         <div class="card-top">
-          <span class="status-badge">Stage 4 of 6</span>
-          <h2 class="card-title">Voice Message</h2>
-          <p class="card-hint">Press play and listen before moving on</p>
+          <span class="badge">Stage 04 of 12</span>
+          <h2 class="card-title">CATCH THE SPARK</h2>
+          <p class="card-hint">Tap 10 hearts before the timer runs out</p>
+        </div>
+        <div class="game-hud">
+          <span id="catchScore">Caught: 0 / 10</span>
+          <span id="catchTimer">15s</span>
+        </div>
+        <div class="catch-arena" id="catchArena">
+          <button type="button" class="btn-primary btn-sm" id="startCatchBtn">Start Game</button>
+        </div>
+        <p class="feedback" id="catchFeedback"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-secondary" data-back="2">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next3">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Mini Game: Memory Match (Photos of Us) -->
+    <section class="stage" data-stage="4">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">Stage 05 of 12</span>
+          <h2 class="card-title">PAIR OUR DAYS</h2>
+          <p class="card-hint">Match all 4 photo pairs from our first year</p>
+        </div>
+        <div class="memory-grid" id="memoryGrid"></div>
+        <p class="feedback" id="memoryFeedback"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-secondary" data-back="3">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next4">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Voice Message -->
+    <section class="stage" data-stage="5">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">Stage 06 of 12</span>
+          <h2 class="card-title">TAPE SIDE A</h2>
+          <p class="card-hint">Hit play and take a second to listen</p>
         </div>
         <div class="cassette" id="cassette">
-          <div class="cassette-label">For Nikki &bull; 12.26.26</div>
+          <div class="cassette-label">Paul &amp; Nikki &bull; 12.26.26</div>
           <div class="cassette-window">
-            <div class="reel" id="reelLeft"></div>
+            <div class="reel"></div>
             <div class="tape-strip"></div>
-            <div class="reel" id="reelRight"></div>
+            <div class="reel"></div>
           </div>
           <div class="cassette-controls">
             <button type="button" class="btn-primary btn-sm" id="playVoiceBtn">&#9654; Play</button>
             <span class="time-display" id="voiceTime">0:00 / 0:30</span>
           </div>
-          <div class="voice-bar">
-            <div class="voice-fill" id="voiceFill"></div>
-          </div>
+          <div class="voice-bar"><div class="voice-fill" id="voiceFill"></div></div>
           <audio id="voiceAudio" src="audio/message.mp3" preload="metadata"></audio>
         </div>
         <p class="feedback" id="voiceFeedback"></p>
         <div class="stage-nav">
-          <button type="button" class="btn-secondary" data-back="2">&larr; Back</button>
-          <button type="button" class="btn-primary hidden" id="nextFromVoice">Next &rarr;</button>
+          <button type="button" class="btn-secondary" data-back="4">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next5">Next &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 5: Message -->
-    <section class="stage" data-stage="4">
+    <!-- 7. Second Anniversary Destination Picks -->
+    <section class="stage" data-stage="6">
       <div class="card">
         <div class="card-top">
-          <span class="status-badge">Stage 5 of 6</span>
-          <h2 class="card-title">Message</h2>
-          <p class="card-hint">Tap the wax seal to open your letter</p>
+          <span class="badge">Stage 07 of 12</span>
+          <h2 class="card-title">YEAR TWO MAP</h2>
+          <p class="card-hint">Pick where we head first for our 2nd anniversary</p>
+        </div>
+        <div class="choices">
+          <button type="button" class="choice-btn" data-pick="Vietnam">
+            <span class="choice-emoji">&#127483;&#127475;</span>
+            <span>Vietnam</span>
+          </button>
+          <button type="button" class="choice-btn" data-pick="Thailand">
+            <span class="choice-emoji">&#127481;&#127469;</span>
+            <span>Thailand</span>
+          </button>
+          <button type="button" class="choice-btn" data-pick="Korea">
+            <span class="choice-emoji">&#127472;&#127479;</span>
+            <span>Korea</span>
+          </button>
+        </div>
+        <p class="feedback" id="pickFeedback"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-secondary" data-back="5">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next6">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. First Kiss Question -->
+    <section class="stage" data-stage="7">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">Stage 08 of 12</span>
+          <h2 class="card-title">FIRST KISS</h2>
+          <p class="card-hint">When was our first kiss?</p>
+        </div>
+        <div class="choices">
+          <button type="button" class="quiz-btn" data-ans="wrong">December 26</button>
+          <button type="button" class="quiz-btn" data-ans="right">January 5</button>
+          <button type="button" class="quiz-btn" data-ans="wrong">February 14</button>
+        </div>
+        <p class="feedback" id="quizFeedback"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-secondary" data-back="6">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next7">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Envelope Letter -->
+    <section class="stage" data-stage="8">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">Stage 09 of 12</span>
+          <h2 class="card-title">SEALED NOTE</h2>
+          <p class="card-hint">Tap the wax seal to read what I wrote for you</p>
         </div>
         <div class="envelope-stage">
-          <button type="button" class="envelope" id="openLetterBtn" aria-label="Open anniversary letter">
+          <button type="button" class="envelope" id="openLetterBtn" aria-label="Open letter">
             <div class="envelope-flap"></div>
-            <div class="envelope-body">
-              <span class="wax-seal">P</span>
-            </div>
+            <div class="envelope-body"><span class="wax-seal">P</span></div>
             <span class="envelope-cta">Tap to open</span>
           </button>
         </div>
         <p class="feedback" id="messageFeedback"></p>
         <div class="stage-nav">
-          <button type="button" class="btn-secondary" data-back="3">&larr; Back</button>
-          <button type="button" class="btn-primary hidden" id="nextFromMessage">Next &rarr;</button>
+          <button type="button" class="btn-secondary" data-back="7">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next8">Next &rarr;</button>
         </div>
       </div>
     </section>
 
-    <!-- STAGE 6: Spin to Win -->
-    <section class="stage" data-stage="5">
+    <!-- 10. Hold to Charge -->
+    <section class="stage" data-stage="9">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">Stage 10 of 12</span>
+          <h2 class="card-title">HOLD FOR US</h2>
+          <p class="card-hint">Press and hold the button until it hits 100%</p>
+        </div>
+        <div class="charge-box">
+          <div class="charge-track"><div class="charge-fill" id="chargeFill"></div></div>
+          <p class="charge-label" id="chargeLabel">0%</p>
+          <button type="button" class="btn-primary btn-lg" id="holdChargeBtn">Press &amp; Hold</button>
+        </div>
+        <p class="feedback" id="chargeFeedback"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-secondary" data-back="8">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next9">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. Draw a Card -->
+    <section class="stage" data-stage="10">
+      <div class="card">
+        <div class="card-top">
+          <span class="badge">Stage 11 of 12</span>
+          <h2 class="card-title">NEXT YEAR PROMISE</h2>
+          <p class="card-hint">Draw one card before the final machine</p>
+        </div>
+        <div class="promise-card" id="promiseCard">
+          <p id="promiseText">Tap to flip a card</p>
+        </div>
+        <div class="center-row">
+          <button type="button" class="btn-primary" id="drawPromiseBtn">Draw Card</button>
+        </div>
+        <p class="feedback" id="promiseFeedback"></p>
+        <div class="stage-nav">
+          <button type="button" class="btn-secondary" data-back="9">&larr; Back</button>
+          <button type="button" class="btn-primary hidden" id="next10">Next &rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 12. Gacha Machine (Lever + Weighted Prizes) -->
+    <section class="stage" data-stage="11">
       <div class="card machine-card">
         <div class="card-top">
-          <span class="status-badge">Stage 6 of 6</span>
-          <h2 class="card-title">Heart Machine</h2>
-          <p class="card-hint">Match 3 hearts (25% chance) to unlock our flipbook</p>
+          <span class="badge">Stage 12 of 12</span>
+          <h2 class="card-title">PRIZE GACHA</h2>
+          <p class="card-hint">Pull the lever for 3 matching items (25% chance) to open our photobook</p>
         </div>
 
-        <div class="slot-cabinet">
-          <div class="cabinet-ribbon">YEAR ONE JACKPOT</div>
-          <div class="slot-window">
-            <div class="reel-slot" id="slot1">&#129505;</div>
-            <div class="reel-slot" id="slot2">&#128155;</div>
-            <div class="reel-slot" id="slot3">&#129505;</div>
+        <div class="gacha-rig">
+          <div class="slot-cabinet">
+            <div class="cabinet-ribbon">YEAR ONE PULL</div>
+            <div class="slot-window">
+              <div class="reel-slot" id="slot1">&#9749;</div>
+              <div class="reel-slot" id="slot2">&#129528;</div>
+              <div class="reel-slot" id="slot3">&#127848;</div>
+            </div>
+            <div class="prize-pills">
+              <span>&#9749; Coffee at Starbucks</span>
+              <span>&#128096; Shoes from CLN</span>
+              <span>&#129528; BT21</span>
+              <span>&#128132; BLK</span>
+              <span>&#127848; Ice cream</span>
+              <span>&#128139; Kisses</span>
+            </div>
           </div>
-          <div class="machine-controls">
-            <button type="button" class="btn-primary" id="spinBtn">Pull Lever</button>
-            <span class="spin-counter" id="spinTries">Tries: 0</span>
-          </div>
+
+          <button type="button" class="lever-arm" id="leverBtn" aria-label="Pull the lever">
+            <span class="lever-knob"></span>
+            <span class="lever-bar"></span>
+            <span class="lever-txt">PULL</span>
+          </button>
         </div>
 
+        <p class="spin-counter" id="spinTries">Tries: 0</p>
         <p class="feedback" id="spinFeedback"></p>
 
         <div class="gift-reveal hidden" id="giftReveal">
+          <img id="prizeImg" class="prize-img hidden" alt="Drawn prize preview" />
           <p class="prize-text" id="prizeText"></p>
-          <a
-            href="#"
-            id="giftLink"
-            class="btn-primary btn-lg"
-            target="_blank"
-            rel="noopener"
-          >
-            Open Flipbook Photobook &rarr;
+          <a href="#" id="giftLink" class="btn-primary btn-lg" target="_blank" rel="noopener">
+            Open Our Photobook &rarr;
           </a>
         </div>
 
         <div class="stage-nav">
-          <button type="button" class="btn-secondary" data-back="4">&larr; Back</button>
+          <button type="button" class="btn-secondary" data-back="10">&larr; Back</button>
         </div>
       </div>
     </section>
@@ -215,20 +341,21 @@
   <div class="modal-backdrop" id="letterModal" aria-hidden="true">
     <div class="modal-sheet" role="dialog" aria-labelledby="letterModalTitle">
       <button type="button" class="modal-close" id="closeLetterBtn" aria-label="Close letter">&times;</button>
-      <p class="eyebrow dark">A NOTE FOR YOU</p>
+      <p class="eyebrow dark">FOR YOU</p>
       <h3 id="letterModalTitle" class="letter-heading">Hi Love,</h3>
       <div class="letter-body">
         <p>
-          Happy 1st Anniversary! Every time I look back at everything we have been through from the day our paths first crossed up to right now, I am still so grateful that it is you. Ever since you came into my life, everything has felt lighter, clearer, and a lot more like home. You became my rest after exhausting days, my favorite person to talk to when the world gets too loud, and the safest place I always want to come back to.
+          Happy 1st Anniversary! Every time I look back at everything we have been through from the day our paths first crossed up to right now, I am still so grateful that it is you. I honestly do not have the perfect words to explain it completely, only that ever since you came into my life, everything has felt lighter, clearer, and a lot more like home. You became my rest after exhausting days, my favorite person to talk to when the world gets too loud, and the safest place I always want to come back to.
         </p>
         <p>
           I appreciate you more than I probably say out loud. I love how naturally you fit into my life and how genuinely you care for me and the people around us. Thank you for your patience on days when I am tired, busy, or quiet, and for all the small check ins that somehow feel like a hug even from afar. Things were not always perfect, and there were definitely heavy days and quiet goodbyes that were hard to shake off, yet in the end, we always chose to understand each other and stay on the same team. That is when I realized how real and steady what we have truly is.
         </p>
         <p>
-          As we step into this next chapter together, we might not have the whole map figured out yet, and that actually makes me even more excited. I am looking forward to every new trip waiting for us, every unplanned meal, every song we will keep replaying side by side, and every simple morning where just being next to you is enough.
+          As we step into this next chapter together, we might not have the whole map figured out yet, and that actually makes me even more excited. I am looking forward to every new trip waiting for us, every unplanned meal, every song we will keep replaying side by side, and every simple morning where just being next to you is enough. I want to keep learning you, laughing with you over the smallest things, and building a life that feels soft, safe, and entirely ours. I hope we never lose the gentleness, the unfiltered laughs, and the respect we give each other, no matter how much time passes. No matter what the next year brings, I will always be grateful that it is you I get to build this life with.
         </p>
         <p class="letter-signoff">
-          And just like I keep saying to you, <strong>I love you always, in all ways.</strong> Happy first year to us, Love.
+          And just like I keep saying to you, <strong>I love you always, in all ways.</strong> In the quiet moments and the loud ones, on the easy days and the heavy ones, from afar and right beside you, it will always be you. Happy first year to us, Love. Here is to many more years, more memories, and a lifetime of choosing each other.<br />
+          Your Always, Ivan &#9825;
         </p>
       </div>
     </div>

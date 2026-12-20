@@ -1,12 +1,11 @@
 :root {
-  --maroon-deep: #2a0d11;
-  --maroon-mid: #46171d;
-  --maroon-border: rgba(246, 236, 224, 0.2);
+  --maroon-deep: #24090d;
+  --maroon-mid: #4a171e;
+  --maroon-border: rgba(247, 239, 229, 0.2);
   --cream: #f7efe5;
-  --cream-soft: #e7d7c6;
-  --ink-dark: #2f1417;
-  --gold-soft: #d9b08c;
-  --rose-cute: #d88a96;
+  --cream-soft: #e6d5c3;
+  --ink-dark: #2c1115;
+  --gold-soft: #dfb892;
   --success: #8fd3a4;
   --radius: 22px;
 }
@@ -19,10 +18,10 @@
 
 body {
   font-family: "Plus Jakarta Sans", system-ui, sans-serif;
-  background: radial-gradient(circle at top, #541d24 0%, var(--maroon-deep) 58%, #180609 100%);
+  background: radial-gradient(circle at top, #5a1e26 0%, var(--maroon-deep) 60%, #140406 100%);
   color: var(--cream);
   min-height: 100vh;
-  padding: 0 16px 56px;
+  padding: 0 14px 56px;
   overflow-x: hidden;
 }
 
@@ -30,27 +29,100 @@ body {
   position: fixed;
   inset: -20% -20% auto;
   height: 55vh;
-  background: radial-gradient(ellipse at center, rgba(217, 176, 140, 0.16), transparent 70%);
+  background: radial-gradient(ellipse at center, rgba(223, 184, 146, 0.16), transparent 70%);
   pointer-events: none;
   z-index: 0;
+}
+
+/* Bigger Falling Rose Petals & Cupids Shooting Hearts */
+.fx-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -14%;
+  width: var(--size, 24px);
+  height: calc(var(--size, 24px) * 1.25);
+  border-radius: 75% 25% 75% 25%;
+  background: radial-gradient(circle at 30% 25%, #ffd0d7, #b93b4d 62%, #681623);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  opacity: 0.85;
+  animation: petalFall var(--dur, 9s) linear var(--delay, 0s) infinite;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -14vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--drift, 45px), 52vh, 0) rotate(195deg);
+  }
+  100% {
+    transform: translate3d(calc(var(--drift, 45px) * -0.5), 114vh, 0) rotate(380deg);
+  }
+}
+
+.cupid-shooter {
+  position: absolute;
+  font-size: 2rem;
+  filter: drop-shadow(0 0 12px rgba(255, 214, 222, 0.55));
+  animation: cupidFly var(--dur, 12s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.shot-heart {
+  position: absolute;
+  font-size: 1.05rem;
+  opacity: 0;
+  animation: shootHeart var(--shot-dur, 2.4s) ease-out var(--shot-delay, 0s) infinite;
+}
+
+@keyframes cupidFly {
+  0% {
+    transform: translate(0, 0) scaleX(1);
+  }
+  50% {
+    transform: translate(55px, -24px) scaleX(1);
+  }
+  100% {
+    transform: translate(-25px, 18px) scaleX(-1);
+  }
+}
+
+@keyframes shootHeart {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.5);
+  }
+  20% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(120px, -48px) scale(1.25);
+  }
 }
 
 header,
 main,
 footer {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* Hero & Stepper */
+/* Hero & 12-Step Progress */
 .hero {
-  max-width: 600px;
+  max-width: 640px;
   margin: 0 auto;
-  padding: 44px 0 24px;
+  padding: 40px 0 20px;
   text-align: center;
 }
 
@@ -63,12 +135,12 @@ footer {
 }
 
 .eyebrow.dark {
-  color: #7c3a3f;
+  color: #7d363e;
 }
 
 .hero-title {
   font-family: "Cormorant Garamond", Georgia, serif;
-  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-size: clamp(2.1rem, 6.5vw, 3.5rem);
   font-weight: 700;
   line-height: 1.04;
 }
@@ -77,35 +149,35 @@ footer {
   display: block;
   font-family: "Great Vibes", cursive;
   font-weight: 400;
-  font-size: clamp(2.1rem, 6vw, 3.3rem);
+  font-size: clamp(2rem, 5.8vw, 3.2rem);
   color: #fff8f0;
-  text-shadow: 0 0 18px rgba(255, 240, 224, 0.55);
+  text-shadow: 0 0 18px rgba(255, 240, 224, 0.6);
 }
 
 .hero-sub {
-  margin-top: 10px;
+  margin-top: 8px;
   color: var(--cream-soft);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
 }
 
 .stepper {
-  margin-top: 20px;
+  margin-top: 18px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .step {
-  width: 34px;
-  height: 34px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   border: 1px solid var(--maroon-border);
   background: rgba(255, 255, 255, 0.08);
   color: var(--cream-soft);
+  font-size: 0.74rem;
   font-weight: 700;
-  font-size: 0.82rem;
   cursor: pointer;
-  transition: all 0.2s ease;
 }
 
 .step.done {
@@ -121,38 +193,38 @@ footer {
   transform: scale(1.1);
 }
 
-/* Shifting Stage */
+/* Stage Container */
 .stage-shell {
-  max-width: 480px;
+  max-width: 520px;
   margin: 0 auto;
 }
 
 .stage {
   display: none;
-  animation: stageIn 0.35s ease;
+  animation: stageShift 0.35s ease;
 }
 
 .stage.active {
   display: block;
 }
 
-@keyframes stageIn {
+@keyframes stageShift {
   from {
     opacity: 0;
-    transform: translateY(14px) scale(0.98);
+    transform: translateY(14px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 
 .card {
-  background: linear-gradient(160deg, rgba(98, 34, 42, 0.94), rgba(46, 15, 19, 0.97));
+  background: linear-gradient(160deg, rgba(102, 35, 44, 0.94), rgba(42, 13, 17, 0.98));
   border: 1px solid var(--maroon-border);
   border-radius: var(--radius);
-  padding: 28px 24px;
-  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42);
+  padding: 26px 22px;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
 }
 
 .card-top {
@@ -160,7 +232,7 @@ footer {
   margin-bottom: 18px;
 }
 
-.status-badge {
+.badge {
   display: inline-block;
   font-size: 0.68rem;
   font-weight: 700;
@@ -170,12 +242,13 @@ footer {
   border-radius: 999px;
   background: rgba(247, 239, 229, 0.14);
   color: var(--gold-soft);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .card-title {
   font-family: "Cormorant Garamond", serif;
-  font-size: 1.85rem;
+  font-size: 1.9rem;
+  letter-spacing: 0.03em;
 }
 
 .card-hint {
@@ -205,7 +278,13 @@ footer {
   gap: 10px;
 }
 
-/* Buttons */
+.center-row {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+/* Controls */
 .btn-primary {
   background: var(--cream);
   color: var(--maroon-deep);
@@ -213,20 +292,15 @@ footer {
   border-radius: 999px;
   padding: 11px 22px;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   cursor: pointer;
   text-decoration: none;
   display: inline-block;
-  transition: transform 0.15s ease;
-}
-
-.btn-primary:hover {
-  transform: scale(1.03);
 }
 
 .btn-primary.btn-sm {
   padding: 7px 14px;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
 }
 
 .btn-primary.btn-lg {
@@ -240,7 +314,7 @@ footer {
   border: 1px solid var(--maroon-border);
   border-radius: 999px;
   padding: 9px 16px;
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   cursor: pointer;
 }
 
@@ -248,7 +322,7 @@ footer {
   background: none;
   border: none;
   color: var(--gold-soft);
-  font-size: 0.84rem;
+  font-size: 0.82rem;
   text-decoration: underline;
   cursor: pointer;
 }
@@ -258,7 +332,7 @@ footer {
   display: flex;
   justify-content: center;
   gap: 14px;
-  margin: 10px 0 14px;
+  margin: 8px 0 14px;
 }
 
 .pin-dots span {
@@ -270,40 +344,35 @@ footer {
 
 .pin-dots span.filled {
   background: var(--cream);
-  border-color: var(--cream);
 }
 
 .keypad {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 10px;
-  max-width: 280px;
+  max-width: 270px;
   margin: 0 auto;
 }
 
 .keypad button {
-  background: rgba(247, 239, 229, 0.1);
+  background: rgba(247, 239, 229, 0.11);
   border: 1px solid rgba(247, 239, 229, 0.18);
   color: var(--cream);
   border-radius: 14px;
-  padding: 13px 0;
-  font-size: 1.08rem;
+  padding: 12px 0;
+  font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
 }
 
-.keypad button:hover {
-  background: rgba(247, 239, 229, 0.24);
-}
-
-.keypad .key-fn {
+.key-fn {
   color: var(--gold-soft);
 }
 
 /* 2. Puzzle */
 .puzzle-board {
   width: 100%;
-  max-width: 280px;
+  max-width: 270px;
   aspect-ratio: 1 / 1;
   margin: 0 auto;
   display: grid;
@@ -313,7 +382,7 @@ footer {
   border-radius: 14px;
   overflow: hidden;
   border: 2px solid var(--maroon-border);
-  background: #21090c;
+  background: #1b0709;
 }
 
 .puzzle-tile {
@@ -332,7 +401,7 @@ footer {
   bottom: 4px;
   right: 6px;
   font-size: 0.7rem;
-  background: rgba(0, 0, 0, 0.6);
+  background: rgba(0, 0, 0, 0.65);
   color: #fff;
   padding: 1px 5px;
   border-radius: 4px;
@@ -351,38 +420,108 @@ footer {
 }
 
 /* 3. Question */
-.question-form {
+.stack-form {
   display: flex;
   flex-direction: column;
   gap: 12px;
 }
 
-.question-form input {
+.stack-form input {
   width: 100%;
-  padding: 13px 16px;
+  padding: 12px 16px;
   border-radius: 999px;
   border: 1px solid var(--maroon-border);
   background: rgba(255, 255, 255, 0.95);
   color: var(--ink-dark);
-  font-size: 0.95rem;
   text-align: center;
-  outline: none;
+  font-size: 0.95rem;
 }
 
-/* 4. Cassette */
+/* 4. Catch Game */
+.game-hud {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+  margin-bottom: 10px;
+}
+
+.catch-arena {
+  position: relative;
+  height: 220px;
+  border-radius: 16px;
+  background: #23090c;
+  border: 1px solid var(--maroon-border);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.target-heart {
+  position: absolute;
+  background: none;
+  border: none;
+  font-size: 1.7rem;
+  cursor: pointer;
+  animation: popIn 0.2s ease;
+}
+
+@keyframes popIn {
+  from {
+    transform: scale(0.4);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+/* 5. Memory Grid (Photo Cards) */
+.memory-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.mem-card {
+  height: 78px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--maroon-border);
+  background: rgba(247, 239, 229, 0.12);
+  color: var(--cream);
+  font-size: 1.35rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.mem-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.mem-card.flipped,
+.mem-card.matched {
+  background: var(--cream);
+  border-color: var(--cream);
+}
+
+/* 6. Cassette */
 .cassette {
   background: var(--cream);
   color: var(--ink-dark);
   border-radius: 16px;
   padding: 18px;
-  box-shadow: inset 0 0 0 2px #d7c0ab;
 }
 
 .cassette-label {
   text-align: center;
   font-family: "Cormorant Garamond", serif;
   font-weight: 700;
-  font-size: 1rem;
   margin-bottom: 10px;
 }
 
@@ -396,8 +535,8 @@ footer {
 }
 
 .reel {
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   border: 3px dashed var(--cream);
   background: #6b2630;
@@ -409,7 +548,7 @@ footer {
 
 .tape-strip {
   flex: 1;
-  height: 9px;
+  height: 8px;
   background: #1b0709;
   border-radius: 4px;
 }
@@ -418,12 +557,12 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-top: 14px;
+  margin-top: 12px;
 }
 
 .time-display {
   font-size: 0.82rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #5c282e;
 }
 
@@ -447,39 +586,64 @@ footer {
   }
 }
 
-/* 5. Envelope */
+/* 7 & 8 Choices */
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.choice-btn,
+.quiz-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--maroon-border);
+  background: rgba(247, 239, 229, 0.1);
+  color: var(--cream);
+  font-size: 0.94rem;
+  cursor: pointer;
+}
+
+.choice-emoji {
+  font-size: 1.25rem;
+}
+
+.choice-btn.picked,
+.quiz-btn.picked {
+  background: var(--cream);
+  color: var(--maroon-deep);
+  font-weight: 700;
+}
+
+/* 9. Envelope */
 .envelope-stage {
   display: flex;
   justify-content: center;
-  padding: 12px 0;
+  padding: 10px 0;
 }
 
 .envelope {
   position: relative;
-  width: 230px;
-  height: 146px;
+  width: 224px;
+  height: 142px;
   background: var(--cream);
   border: none;
   border-radius: 12px;
   cursor: pointer;
-  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.38);
-  transition: transform 0.2s ease;
   overflow: hidden;
-}
-
-.envelope:hover {
-  transform: scale(1.04);
 }
 
 .envelope-flap {
   position: absolute;
   top: 0;
   left: 0;
-  width: 0;
-  height: 0;
-  border-left: 115px solid transparent;
-  border-right: 115px solid transparent;
-  border-top: 78px solid #ead9c8;
+  border-left: 112px solid transparent;
+  border-right: 112px solid transparent;
+  border-top: 76px solid #ead9c8;
   z-index: 2;
 }
 
@@ -488,14 +652,14 @@ footer {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -35%);
-  width: 42px;
-  height: 42px;
+  width: 40px;
+  height: 40px;
   border-radius: 50%;
   background: #7c242b;
   color: var(--cream);
   font-family: "Cormorant Garamond", serif;
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: 1.2rem;
   display: grid;
   place-items: center;
   z-index: 3;
@@ -506,90 +670,201 @@ footer {
   bottom: 10px;
   left: 0;
   right: 0;
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #6a2f35;
   font-weight: 700;
 }
 
-/* 6. Cute Slot Machine */
+/* 10. Hold to Charge */
+.charge-box {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+
+.charge-track {
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.charge-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold-soft), var(--cream));
+}
+
+.charge-label {
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+
+/* 11. Promise Card */
+.promise-card {
+  min-height: 128px;
+  border-radius: 16px;
+  background: var(--cream);
+  color: var(--ink-dark);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+/* 12. Gacha + Lever */
+.gacha-rig {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
 .slot-cabinet {
-  background: linear-gradient(180deg, #f6d5da 0%, #e7b5be 100%);
+  flex: 1;
+  background: linear-gradient(180deg, #f5d8dc 0%, #e4b7bf 100%);
   border: 3px solid var(--cream);
-  border-radius: 22px;
-  padding: 18px 16px;
-  box-shadow: 0 12px 0 #8a434e, 0 18px 30px rgba(0, 0, 0, 0.35);
+  border-radius: 20px;
+  padding: 14px 12px;
+  box-shadow: 0 10px 0 #7b3741;
 }
 
 .cabinet-ribbon {
   text-align: center;
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 800;
   letter-spacing: 0.18em;
-  color: #6b222b;
-  margin-bottom: 12px;
+  color: #652028;
+  margin-bottom: 10px;
 }
 
 .slot-window {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 10px;
-  background: #3d1218;
-  padding: 14px;
-  border-radius: 16px;
+  gap: 8px;
+  background: #360e14;
+  padding: 10px;
+  border-radius: 14px;
 }
 
 .reel-slot {
-  height: 76px;
+  height: 68px;
   background: var(--cream);
-  border-radius: 12px;
+  border-radius: 10px;
   display: grid;
   place-items: center;
-  font-size: 2.2rem;
-  box-shadow: inset 0 -5px 8px rgba(0, 0, 0, 0.14);
+  font-size: 2rem;
 }
 
 .reel-slot.spinning {
-  animation: bob 0.16s infinite alternate;
+  animation: bob 0.14s infinite alternate;
 }
 
 @keyframes bob {
   from {
-    transform: translateY(-2px);
+    transform: translateY(-3px);
   }
   to {
-    transform: translateY(2px);
+    transform: translateY(3px);
   }
 }
 
-.machine-controls {
-  margin-top: 14px;
+.prize-pills {
+  margin-top: 10px;
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: 5px;
+}
+
+.prize-pills span {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #4f171e;
+  background: rgba(255, 255, 255, 0.74);
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.lever-arm {
+  position: relative;
+  width: 58px;
+  height: 158px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
+  justify-content: flex-start;
+  transition: transform 0.25s ease;
+}
+
+.lever-arm.pulled {
+  transform: translateY(22px) rotate(16deg);
+}
+
+.lever-knob {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #ff9ea9, #9c1f2b);
+  border: 2px solid var(--cream);
+  z-index: 2;
+}
+
+.lever-bar {
+  width: 10px;
+  height: 82px;
+  margin-top: -4px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, var(--cream), #b8987b);
+}
+
+.lever-txt {
+  margin-top: 6px;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--gold-soft);
 }
 
 .spin-counter {
+  text-align: center;
+  margin-top: 12px;
   font-size: 0.8rem;
-  font-weight: 700;
-  color: #5b1d25;
+  color: var(--cream-soft);
 }
 
 .gift-reveal {
-  margin-top: 18px;
+  margin-top: 14px;
   text-align: center;
   padding: 16px;
   border-radius: 16px;
-  background: rgba(143, 211, 164, 0.14);
-  border: 1px solid rgba(143, 211, 164, 0.5);
+  background: rgba(143, 211, 164, 0.16);
+  border: 1px solid rgba(143, 211, 164, 0.55);
+}
+
+.prize-img {
+  width: 96px;
+  height: 96px;
+  object-fit: cover;
+  border-radius: 14px;
+  margin: 0 auto 10px;
+  display: block;
+  border: 2px solid var(--cream);
 }
 
 .prize-text {
-  font-size: 0.92rem;
-  color: var(--cream);
   margin-bottom: 12px;
+  font-size: 0.94rem;
 }
 
 /* Modal */
@@ -611,18 +886,18 @@ footer {
   position: relative;
   background: var(--cream);
   color: var(--ink-dark);
-  max-width: 560px;
+  max-width: 540px;
   width: 100%;
   max-height: 85vh;
   overflow-y: auto;
-  padding: 34px 28px;
+  padding: 32px 26px;
   border-radius: 20px;
 }
 
 .modal-close {
   position: absolute;
-  top: 12px;
-  right: 16px;
+  top: 10px;
+  right: 14px;
   background: none;
   border: none;
   font-size: 1.9rem;
@@ -634,22 +909,23 @@ footer {
   font-family: "Great Vibes", cursive;
   font-size: 2.3rem;
   color: var(--maroon-mid);
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .letter-body p {
-  font-size: 0.94rem;
   margin-bottom: 14px;
-  line-height: 1.68;
+  line-height: 1.65;
+  font-size: 0.94rem;
 }
 
 .letter-signoff {
   color: var(--maroon-mid);
+  font-weight: 700;
 }
 
 footer {
   text-align: center;
-  margin-top: 36px;
+  margin-top: 34px;
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   color: rgba(231, 215, 198, 0.6);
