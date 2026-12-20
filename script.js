@@ -30,7 +30,7 @@ function pickWeightedPrize() {
   return CONFIG.prizes[0];
 }
 
-// Bigger Falling Rose Petals + Cupids Shooting Hearts (mobile-friendly)
+// Background Falling Rose Petals + Cupids Shooting Hearts
 (function spawnEffects() {
   const layer = document.getElementById("fxLayer");
   if (!layer) return;
@@ -118,7 +118,7 @@ document.querySelectorAll("[data-back]").forEach((btn) => {
   btn.addEventListener("click", () => goToStage(Number(btn.dataset.back)));
 });
 
-// 1. Secret Code (1226) — Mobile-safe advance
+// 1. Secret Code (1226)
 let pin = "";
 const dots = document.querySelectorAll("#pinDots span");
 const codeFeedback = document.getElementById("codeFeedback");
@@ -227,7 +227,7 @@ document.getElementById("questionForm").addEventListener("submit", (e) => {
 });
 document.getElementById("next2").addEventListener("click", () => goToStage(3));
 
-// 4. Mini Game: Catch the Spark
+// 4. Mini Game: Catch the Spark (10s)
 const arena = document.getElementById("catchArena");
 const startCatchBtn = document.getElementById("startCatchBtn");
 let catchInterval = null;
@@ -238,12 +238,12 @@ startCatchBtn.addEventListener("click", () => {
   clearInterval(countdown);
   arena.innerHTML = "";
   let caught = 0;
-  let timeLeft = 15;
+  let timeLeft = 10;
   const scoreEl = document.getElementById("catchScore");
   const timerEl = document.getElementById("catchTimer");
   const fb = document.getElementById("catchFeedback");
   scoreEl.textContent = "Caught: 0 / 10";
-  timerEl.textContent = "15s";
+  timerEl.textContent = "10s";
 
   countdown = setInterval(() => {
     timeLeft--;
@@ -278,8 +278,8 @@ startCatchBtn.addEventListener("click", () => {
       }
     });
     arena.appendChild(h);
-    setTimeout(() => h.remove(), 1400);
-  }, 520);
+    setTimeout(() => h.remove(), 1100);
+  }, 440);
 });
 document.getElementById("next3").addEventListener("click", () => goToStage(4));
 
@@ -501,18 +501,19 @@ window.addEventListener("pointerup", stopHold);
 window.addEventListener("pointercancel", stopHold);
 document.getElementById("next9").addEventListener("click", () => goToStage(10));
 
-// 11. Promise Card
+// 11. Promise Card (Growth & Milestones)
 const promises = [
-  "More coffee stops before long drives",
-  "One more photobooth strip on every trip",
-  "Always saving the last bite if you ask",
+  "Growing our patience on busy, heavy weeks",
+  "Hitting our next travel stamp together",
+  "Building stronger habits and shared savings",
+  "Showing up with honesty when plans shift",
 ];
 let pIdx = 0;
 document.getElementById("drawPromiseBtn").addEventListener("click", () => {
   document.getElementById("promiseText").textContent = promises[pIdx % promises.length];
   pIdx++;
   const fb = document.getElementById("promiseFeedback");
-  fb.textContent = "Card kept.";
+  fb.textContent = "Milestone card kept.";
   fb.classList.add("ok");
   completeStage(10, "next10");
 });

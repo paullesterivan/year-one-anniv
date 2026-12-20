@@ -32,10 +32,10 @@ body {
   height: 55vh;
   background: radial-gradient(ellipse at center, rgba(223, 184, 146, 0.16), transparent 70%);
   pointer-events: none;
-  z-index: 0;
+  z-index: -1;
 }
 
-/* Mobile-visible Falling Rose Petals & Cupids Shooting Hearts */
+/* Background Falling Rose Petals & Cupids (behind all text & cards) */
 .fx-layer {
   position: fixed;
   inset: 0;
@@ -43,7 +43,7 @@ body {
   height: 100dvh;
   pointer-events: none;
   overflow: hidden;
-  z-index: 4;
+  z-index: 0;
 }
 
 .petal {
@@ -54,7 +54,7 @@ body {
   border-radius: 75% 25% 75% 25%;
   background: radial-gradient(circle at 30% 25%, #ffd6dd, #c94458 62%, #6e1524);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
-  opacity: 0.9;
+  opacity: 0.42;
   will-change: transform;
   animation: petalFall var(--dur, 8.5s) linear var(--delay, 0s) infinite;
 }
@@ -74,8 +74,9 @@ body {
 .cupid-shooter {
   position: absolute;
   font-size: 2.1rem;
+  opacity: 0.65;
   will-change: transform;
-  filter: drop-shadow(0 0 12px rgba(255, 214, 222, 0.65));
+  filter: drop-shadow(0 0 12px rgba(255, 214, 222, 0.55));
   animation: cupidFly var(--dur, 11s) ease-in-out var(--delay, 0s) infinite alternate;
 }
 
@@ -105,7 +106,7 @@ body {
     transform: translate3d(0, 0, 0) scale(0.5);
   }
   20% {
-    opacity: 0.98;
+    opacity: 0.9;
   }
   100% {
     opacity: 0;
@@ -226,7 +227,7 @@ footer {
 }
 
 .card {
-  background: linear-gradient(160deg, rgba(102, 35, 44, 0.94), rgba(42, 13, 17, 0.98));
+  background: linear-gradient(160deg, rgba(102, 35, 44, 0.98), rgba(36, 10, 14, 0.99));
   border: 1px solid var(--maroon-border);
   border-radius: var(--radius);
   padding: 26px 22px;
